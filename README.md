@@ -5,7 +5,7 @@
 Seats 400 guests at a winter wedding: grandparents stay out of the draught, wheelchair users get accessible tables, the two feuding uncles sit apart, and a late RSVP is placed with as few guests moved as possible.
 
 **Live:** https://main.d1bz07g60v2s3d.amplifyapp.com  
-**Demo video:** [docs/demo.mp4](docs/demo.mp4): solve 400 guests on AWS, inspect tables, add a late RSVP and re-plan.
+**Demo video:** [docs/demo.mp4](docs/demo.mp4): 85-second captioned walkthrough: solve 400 guests on AWS, check grandparents, wheelchairs and the uncles, then handle a late RSVP.
 
 ## How it works
 
