@@ -16,7 +16,7 @@ button.primary { background: var(--maroon); color: #fff; }
 button.ghost { border-color: var(--line); color: var(--muted); }
 button:disabled { opacity: .5; cursor: wait; }
 .rsvp { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px dashed var(--gold); border-radius: 10px; background: #fff8ea; }
-.rsvp .label { font-weight: 600; color: var(--gold); }
+.rsvp .label { font-weight: 600; color: #7a5410; }
 .rsvp input:not([type=checkbox]) { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; width: 110px; }
 .rsvp input[type=number] { width: 56px; }
 .rsvp label { font-size: 13px; color: var(--muted); }
