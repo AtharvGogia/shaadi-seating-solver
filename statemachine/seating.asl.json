@@ -1,0 +1,47 @@
+{
+  "Comment": "Shaadi Seating Solver: validate, anneal 4 seeds in parallel, keep the best plan",
+  "StartAt": "Validate",
+  "States": {
+    "Validate": {
+      "Type": "Task",
+      "Resource": "${ValidateArn}",
+      "Next": "IsValid"
+    },
+    "IsValid": {
+      "Type": "Choice",
+      "Choices": [{ "Variable": "$.validation.valid", "BooleanEquals": true, "Next": "SolveSeeds" }],
+      "Default": "Invalid"
+    },
+    "Invalid": {
+      "Type": "Fail",
+      "Error": "InvalidGuestList",
+      "CausePath": "States.JsonToString($.validation.errors)"
+    },
+    "SolveSeeds": {
+      "Type": "Map",
+      "ItemsPath": "$.seeds",
+      "MaxConcurrency": 4,
+      "ItemSelector": { "input.$": "$.input", "seed.$": "$$.Map.Item.Value" },
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "Anneal",
+        "States": {
+          "Anneal": {
+            "Type": "Task",
+            "Resource": "${SolveArn}",
+            "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "MaxAttempts": 1 }],
+            "End": true
+          }
+        }
+      },
+      "ResultPath": "$.candidates",
+      "Next": "PickBest"
+    },
+    "PickBest": {
+      "Type": "Task",
+      "Resource": "${PickBestArn}",
+      "Parameters": { "input.$": "$.input", "candidates.$": "$.candidates" },
+      "End": true
+    }
+  }
+}

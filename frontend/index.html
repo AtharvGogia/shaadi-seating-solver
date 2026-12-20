@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaadi Seating Solver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Shaadi Seating Solver</h1>
+    <p class="sub">400 guests · a winter hall · one draughty door</p>
+  </div>
+  <div id="engine" class="engine">…</div>
+</header>
+
+<section class="controls">
+  <button id="solve" class="primary">Solve seating</button>
+  <form id="rsvp" class="rsvp">
+    <span class="label">Late RSVP</span>
+    <input id="surname" value="Kapoor" aria-label="Family surname">
+    <input id="size" type="number" min="1" max="9" value="5" aria-label="Family size">
+    <label><input id="gp" type="checkbox" checked> grandparent</label>
+    <label><input id="wc" type="checkbox"> wheelchair</label>
+    <button type="submit">Add & re-plan</button>
+  </form>
+  <button id="reset" class="ghost">New guest list</button>
+</section>
+
+<section id="stats" class="stats"></section>
+
+<main>
+  <div class="hall-wrap">
+    <svg id="hall" viewBox="0 0 1100 700" role="img" aria-label="Hall floor plan"></svg>
+    <div class="legend">
+      <span><i class="sw warm"></i>warm table</span>
+      <span><i class="sw cold"></i>cold table</span>
+      <span><i class="dot gp"></i>grandparent</span>
+      <span><i class="dot wc"></i>wheelchair</span>
+      <span><i class="dot mv"></i>moved by re-plan</span>
+      <span><i class="dot uncle"></i>the two uncles</span>
+    </div>
+  </div>
+  <aside id="panel">
+    <h2>Pick a table</h2>
+    <p class="muted">Click any table to see who sits there.</p>
+  </aside>
+</main>
+
+<script src="config.js" onerror="window.SEATING_API=''"></script>
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
